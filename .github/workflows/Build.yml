@@ -1,0 +1,32 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build IPA
+        run: |
+          chmod +x build-ipa.sh
+          ./build-ipa.sh
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NothingClock-IPA
+          path: NothingClock-v1.0.0.ipa
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Nothing Clock v1.0.0
+          files: NothingClock-v1.0.0.ipa
