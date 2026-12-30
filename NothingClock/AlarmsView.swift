@@ -108,7 +108,7 @@ struct AlarmsView: View {
             VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .bottom, spacing: 7) {
                     DotText(
-                        text: time, dot: 5.2,
+                        text: time, dot: 4.6,
                         color: alarm.enabled ? theme.text : theme.faint,
                         dimColor: theme.faint.opacity(0.25)
                     )

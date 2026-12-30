@@ -2,7 +2,7 @@
 
 Нативные часы для iPhone в стиле Nothing UI: SwiftUI, iOS 17+, без
 HTML/WebView и внешних зависимостей. Bundle ID `com.tima.nothingclock`,
-версия 1.0.0 (1).
+версия 1.0.1 (2).
 
 ## Что внутри
 

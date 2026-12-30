@@ -65,7 +65,7 @@ struct WorldView: View {
                     }
                     HStack(alignment: .bottom, spacing: 7) {
                         FitDotText(
-                            text: time, maxWidth: 190,
+                            text: time, maxWidth: 168,
                             color: theme.text, dimColor: theme.faint.opacity(0.30)
                         )
                         if let suffix {

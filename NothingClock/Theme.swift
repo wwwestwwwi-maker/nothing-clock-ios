@@ -106,7 +106,9 @@ struct FitDotText: View {
         let n = max(1, text.count)
         // width ≈ dot * (1.55*4+1)*n + dot*1.55*1.6*(n-1)
         let units = 7.2 * CGFloat(n) + 2.48 * CGFloat(n - 1)
-        return max(2, maxWidth / units)
+        // No minimum dot size here: a floor would make the text wider
+        // than maxWidth and overflow its card (the v1.0.0 preset bug).
+        return maxWidth / units
     }
 
     var body: some View {

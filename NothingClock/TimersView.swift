@@ -39,10 +39,11 @@ struct TimersView: View {
                             store.addTimer(label: "", seconds: preset.1)
                         } label: {
                             VStack(spacing: 4) {
-                                FitDotText(
-                                    text: preset.1 >= 3600 ? "1:00" : Fmt.countdown(preset.1),
-                                    maxWidth: 60, color: theme.text
-                                )
+                                Text(preset.1 >= 3600 ? "1:00" : Fmt.countdown(preset.1))
+                                    .font(.system(size: 19, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(theme.text)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
                                 Text(preset.0.uppercased())
                                     .font(.system(size: 9, weight: .bold, design: .monospaced))
                                     .tracking(1)
@@ -128,7 +129,7 @@ struct TimerCard: View {
                     dimColor: theme.faint.opacity(0.55),
                     red: theme.red
                 )
-                .frame(width: 104, height: 104)
+                .frame(width: 92, height: 92)
                 Image(systemName: timer.finished ? "bell.fill" : (timer.isPaused ? "pause.fill" : "timer"))
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(timer.finished ? theme.red : theme.muted)
@@ -147,7 +148,7 @@ struct TimerCard: View {
                 }
                 FitDotText(
                     text: Fmt.countdown(remaining),
-                    maxWidth: 150,
+                    maxWidth: 118,
                     color: timer.finished ? theme.red : theme.text,
                     dimColor: theme.faint.opacity(0.30)
                 )
